@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วันนี้กินอะไรดี? 🍔</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="main-container">
+        <h1>วันนี้กินอะไรดี?</h1>
+
+        <div class="category-container">
+            <h2>เลือกหมวดหมู่ที่อยากสุ่ม</h2>
+            <div id="category-selection" class="category-selection"></div>
+            <div class="category-actions">
+                <input type="checkbox" id="selectAll" checked>
+                <label for="selectAll">เลือกทั้งหมด / ไม่เลือกทั้งหมด</label>
+            </div>
+            <p id="menu-count">จำนวนเมนูที่เลือก: 0</p>
+        </div>
+        
+        <div class="wheel-container">
+            <canvas id="wheelCanvas" width="400" height="400"></canvas>
+            <div class="spin-button-container">
+                <button id="spinBtn">หมุน!</button>
+            </div>
+            <div class="pointer"></div>
+        </div>
+        <h2 id="result">ผลลัพธ์: ...</h2>
+    </div>
+
+    <div class="menu-management">
+        <h2>จัดการเมนูของคุณ 📝</h2>
+        <div class="add-menu-form">
+            <div class="search-input-wrapper">
+                <input type="text" id="newMenuInput" placeholder="ค้นหา หรือ เพิ่มเมนูใหม่..." autocomplete="off">
+                <div id="searchResults" class="search-results"></div>
+            </div>
+            <select id="newMenuCategory"></select>
+            <button id="addMenuBtn"><i class="fas fa-plus"></i> เพิ่มเมนู</button>
+        </div>
+        
+        <div class="custom-menu-header">
+            <h3>เมนูที่เพิ่มเอง</h3>
+            <button id="showAllMenusBtn" class="link-button">📖 ดูเมนูทั้งหมด</button>
+        </div>
+        <ul id="customMenuList"></ul>
+    </div>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3>แก้ไขเมนู</h3>
+            <input type="text" id="editInput" placeholder="ชื่อเมนูใหม่">
+            <button id="saveEditBtn">บันทึก</button>
+        </div>
+    </div>
+    
+    <div id="allMenusModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3>เมนูทั้งหมดในระบบ</h3>
+            <div id="allMenusList" class="all-menus-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
